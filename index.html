@@ -332,8 +332,6 @@
      🏠 EL ESTUDIO
   ════════════════════════════════════════════════════════════ */
   #estudio{padding:var(--sv) 0;background:var(--surface);position:relative}
-  .studio-hl{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:14px}
-  .studio-hl li{background:var(--bg);padding:16px 14px}
   .hl-title{display:block;font-family:var(--font-hero);font-size:clamp(1.1rem,3.6vw,1.35rem);letter-spacing:.04em;line-height:1.05;color:var(--text);margin-bottom:4px}
   .hl-sub{display:block;font-size:.75rem;color:var(--muted-2);line-height:1.45}
   .shot{position:relative;overflow:hidden;background:#0b0b0a;border:1px solid var(--border);aspect-ratio:4/3;margin:0}
@@ -350,7 +348,6 @@
   .shot-lead .shot-cap strong{font-size:clamp(1.6rem,5vw,2.6rem)}
   .studio-gal{margin-top:12px}
   @media (min-width:720px){.shot-lead{aspect-ratio:16/9}}
-  @media (min-width:900px){.studio-hl{grid-template-columns:repeat(4,1fr)}.studio-hl li{padding:20px 18px}}
   @media (min-width:1000px){.shot-lead{aspect-ratio:21/9}}
 
   /* ── Grilla balanceada (servicios, galería): el JS centra la última fila ──
@@ -722,6 +719,12 @@
   .testi-person{flex-wrap:nowrap;gap:12px}
   .testi-person>div{min-width:0}
   .testi-ig{border:0;padding:0;letter-spacing:0}
+
+  /* ── Trabajos con nombres fuertes: van en grande dentro de la tarjeta ── */
+  .pf-nombres{display:flex;flex-wrap:wrap;gap:0 .25em;margin:6px 0 8px;font-family:var(--font-hero);font-size:1.75rem;line-height:1.02;letter-spacing:.02em;color:var(--gold-light)}
+  .pf-nombres span{white-space:nowrap}
+  .pf-nombres span:not(:last-child)::after{content:' ·';color:var(--gold)}
+  .pf-card:has(.pf-nombres){border-color:rgba(200,169,110,.45)}
   </style>
 
   <!-- Google tag (gtag.js) — se conserva la configuración existente -->
@@ -931,7 +934,6 @@
           <p class="sec-label reveal">El estudio</p>
           <h2 class="sec-title reveal" id="estudioTitle" style="--d:.08s"><span class="ln"><i>EL ESPACIO DONDE LAS IDEAS</i></span><span class="ln"><i>SE CONVIERTEN EN <span class="acc">MÚSICA.</span></i></span></h2>
         </div>
-        <ul class="studio-hl reveal" id="studioHighlights"></ul>
         <div id="studioLead" class="reveal"></div>
         <div class="studio-gal bal" id="studioGallery"></div>
       </div>
@@ -1151,8 +1153,8 @@
 
   /* ─────────────────────────────────────────────────────────────
      🎵 PORTFOLIO
-     Qué modifica: toda la sección Trabajos. "Los más escuchados" se arma
-     solo con las vistas; los demás carruseles respetan el orden de esta lista.
+     Qué modifica: toda la sección Trabajos. "Más trabajos destacados" junta los
+     que tienen "nombres" y los 12 con más vistas; los demás carruseles respetan el orden de esta lista.
      CATEGORIAS define el orden y el título de cada carrusel.
      Para agregar una canción copiá un bloque { ... }, y cambiá solamente:
        videoId   → ID de YouTube (miniatura y reproductor automáticos)
@@ -1169,6 +1171,8 @@
        nota      → aclaración breve del crédito.
        enlaces   → lista de { texto, url } cuando el trabajo no se reproduce
                    en YouTube (ej: publicaciones de Instagram).
+       nombres   → opcional: pone el trabajo primero en "Más trabajos
+                   destacados", con esos nombres en grande.
        vistas    → vistas en YouTube, solo el número (ej: 362000). Se
                    muestra desde 10.000.
      La portada de cada video va en img/v/<videoId>.webp
@@ -1177,7 +1181,7 @@
   const CATEGORIAS = [
     { id: 'produccion', titulo: 'Producción completa' },
     { id: 'mix',        titulo: 'Mix y Master' },
-    { id: 'albums',     titulo: 'Álbumes, EPs y streams' },
+    { id: 'albums',     titulo: 'Álbumes y EPs' },
   ];
 
   const PORTFOLIO = [
@@ -1188,9 +1192,21 @@
     { categoria: 'mix', videoId: 'ZkzpqD-gHHU', vistas: 7000, titulo: "HIGHER", artista: "MARTHINA", servicio: 'Mix y master', artistas: [] },
     { categoria: 'mix', videoId: 'bKfdeSZFbNM', vistas: 22000, titulo: 'ASAP CLUB SESSION #3',
       artista: 'SOUI UNO - RAMMA - BHAVI - TIAGO PZK - LIT KILLAH - ASAN',
-      servicio: 'MEZCLA DE VOCES EN VIVO', participacion: 'colectiva',
+      nombres: ['Lit Killah', 'Tiago PZK', 'Bhavi'], servicio: 'MEZCLA DE VOCES EN VIVO', participacion: 'colectiva',
       nota: 'Participación técnica: mezcla de voces para una presentación en vivo. Producción colectiva con todos los artistas mencionados.',
       artistas: ['soui-uno','ramma','bhavi','tiago-pzk','lit-killah','asan'] },
+    { categoria: 'mix', videoId: 'zXdJcxCHs9s', titulo: 'Y SUENA...', artista: 'DESAKTA2',
+      nombres: ['Luck Ra', 'Ulises Bueno', 'Valentino Merlo', 'Magui Olave'], servicio: 'MIX Y MASTER DE STREAM', participacion: 'colectiva',
+      nota: 'Participación técnica en el stream. Escuchá cada presentación en Instagram:',
+      artistas: ['desakta2','luck-ra','valentino-merlo','magui-olave','ulises-bueno','valentin-vargas','valentina-olguin','los-roze'],
+      enlaces: [
+        { texto: 'Luck Ra',                       url: 'https://www.instagram.com/p/DPHTagSkarH/' },
+        { texto: 'Valentino Merlo y Magui Olave', url: 'https://www.instagram.com/p/DPH6dMhkhI2/' },
+        { texto: 'Ulises Bueno',                  url: 'https://www.instagram.com/p/DPIBHlQkbtW/' },
+        { texto: 'Valentin Vargas',               url: 'https://www.instagram.com/p/DPHPOhJERfQ/' },
+        { texto: 'Valentina Olguin',              url: 'https://www.instagram.com/p/DPHW0g4EZ5i/' },
+        { texto: 'Los Roze',                      url: 'https://www.instagram.com/p/DPH10gCEi5H/' },
+      ] },
     { categoria: 'produccion', videoId: 'gk4XPpnBouw', vistas: 83000, titulo: "DESPEDIDA", artista: "GABRYEL", servicio: 'Producción completa', artistas: ["gabryel"] },
     { categoria: 'produccion', videoId: 'aRWj49eZT9I', vistas: 49000, titulo: "ANTES DE LA Y", artista: "GABRYEL", servicio: 'Producción completa', artistas: ["gabryel"] },
     { categoria: 'mix', videoId: 'LaxniNVSgP8', vistas: 99000, titulo: "CHAU", artista: "FLOR VIGNA", servicio: 'Mix y master', artistas: ["flor-vigna"] },
@@ -1283,7 +1299,7 @@
     { categoria: 'mix', videoId: 'ZvP8eiBYXws', vistas: 3000, titulo: "BENDECIDO", artista: "YOUNG SAM", servicio: 'Beat, mix y master', artistas: [] },
     { categoria: 'produccion', videoId: 'xuc4bM7iKqc', vistas: 1500, titulo: "CERO", artista: "EVRIC HUNTER", servicio: 'Producción completa', artistas: [] },
 
-    /* ── Álbumes, EPs y streams ── */
+    /* ── Álbumes y EPs ── */
     { categoria: 'albums', videoId: '9g1Gqc1WvIo', titulo: '664: EL VORTICE - ALBUM', artista: 'IVO GTH',
       servicio: 'PRODUCCION COMPLETA, MIX Y MASTER', playlist: 'PL_z3gL8PAh1rdM7--wSc22Iub5glnCqbo', artistas: ['ivo-gth'] },
     { categoria: 'albums', videoId: 'Vt9Dkb5oOuE', titulo: 'PROPÓSITO 4547 - ALBUM', artista: 'MATT AUSTIN',
@@ -1292,18 +1308,6 @@
       servicio: 'PRODUCCION COMPLETA, MIX Y MASTER', playlist: 'PLyRH6Vh_h7sgjnP3C2hGvAhkGrsnEW8QL', artistas: ['gabryel'] },
     { categoria: 'albums', videoId: 'JxiAILOGWPw', titulo: 'EXTRASÍSTOLE - EP', artista: 'LUSAN',
       servicio: 'PRODUCCION COMPLETA, MIX Y MASTER', playlist: 'PLy7HdwvVn547Cv56XVRXRx9_eEuuTXTih', artistas: ['lusan'] },
-    { categoria: 'albums', videoId: 'zXdJcxCHs9s', titulo: 'Y SUENA...', artista: 'DESAKTA2',
-      servicio: 'MIX Y MASTER DE STREAM', participacion: 'colectiva',
-      nota: 'Participación técnica en el stream. Escuchá cada presentación en Instagram:',
-      artistas: ['desakta2','luck-ra','valentino-merlo','magui-olave','ulises-bueno','valentin-vargas','valentina-olguin','los-roze'],
-      enlaces: [
-        { texto: 'Luck Ra',                       url: 'https://www.instagram.com/p/DPHTagSkarH/' },
-        { texto: 'Valentino Merlo y Magui Olave', url: 'https://www.instagram.com/p/DPH6dMhkhI2/' },
-        { texto: 'Ulises Bueno',                  url: 'https://www.instagram.com/p/DPIBHlQkbtW/' },
-        { texto: 'Valentin Vargas',               url: 'https://www.instagram.com/p/DPHPOhJERfQ/' },
-        { texto: 'Valentina Olguin',              url: 'https://www.instagram.com/p/DPHW0g4EZ5i/' },
-        { texto: 'Los Roze',                      url: 'https://www.instagram.com/p/DPH10gCEi5H/' },
-      ] },
   ];
 
   /* ─────────────────────────────────────────────────────────────
@@ -1356,12 +1360,6 @@
      La grilla se reacomoda sola de forma simétrica (3 + 2, 3 + 3, 2 + 2…).
      Tamaño recomendado: 1600 px de ancho, fotos horizontales.
   ───────────────────────────────────────────────────────────── */
-  const ESTUDIO_DESTACADOS = [
-    { titulo: 'Manley Reference', detalle: 'Micrófono' },
-    { titulo: 'Masa Madre',       detalle: 'Monitores' },
-    { titulo: 'Acústica',         detalle: 'Diseñada y tratada por ingenieros' },
-    { titulo: 'Entorno profesional', detalle: 'Producción y grabación' },
-  ];
   const FOTOS_ESTUDIO = {
     principal: { archivo: 'img/estudio.webp', titulo: 'El estudio', detalle: 'Entorno profesional de producción y grabación' },
     galeria: [
@@ -1538,7 +1536,7 @@
         <a class="feat-cta" href="${waLink('destacado', { titulo: d.titulo })}" data-track="destacado" ${EXT}>¿Buscás un sonido como este? <strong>Hablemos de tu proyecto</strong></a>`;
     }
 
-    function cardHTML(p, i) {
+    function cardHTML(p, i, top) {
       const num = String(i + 1).padStart(2, '0');
       const img = p.videoId ? `<img src="${ytThumb(p.videoId)}" data-fallback="${ytThumb(p.videoId, 'mqdefault')}" alt="" width="480" height="360" loading="lazy" decoding="async">` : '';
       const play = `<span class="play-ico">${icon('play')}</span>`;
@@ -1551,14 +1549,15 @@
         media = `<button class="pf-thumb" ${data} tabindex="-1" aria-hidden="true">${img}${play}${vistasHTML(p.vistas)}</button>`;
         actions = `<button class="chip-btn" ${data} aria-label="Reproducir ${esc(p.titulo)}">${icon('play')} Reproducir</button><a class="chip-btn quiero" href="${waLink('destacado', { titulo: p.titulo })}" data-track="trabajo" ${EXT}>Quiero algo así</a>`;
       }
-      return `<li class="pf-li"><article class="pf-card" id="pf-${esc(p._id)}">${media}<div class="pf-body">` +
+      return `<li class="pf-li"><article class="pf-card"${top && !p.nombres ? '' : ` id="pf-${esc(p._id)}"`}>${media}<div class="pf-body">` +
         `<div class="pf-top"><span class="pf-num">${num}</span><span class="pf-tag">${esc(p.servicio)}</span></div>` +
+        (p.nombres ? `<p class="pf-nombres">${p.nombres.map(n => `<span>${esc(n)}</span>`).join('')}</p>` : '') +
         `<h4 class="pf-title">${esc(p.titulo)}</h4><p class="pf-artist">${esc(p.artista)}</p>` +
         (p.nota ? `<p class="pf-note">${esc(p.nota)}</p>` : '') +
         `<div class="pf-actions">${actions}</div></div></article></li>`;
     }
 
-    function carruselHTML(cat, list) {
+    function carruselHTML(cat, list, top) {
       return `<div class="pf-cat reveal" data-carousel>
           <div class="pf-head">
             <h3 class="pf-cat-title" id="cat-${cat.id}">${esc(cat.titulo)}<span class="pf-count">${list.length} ${list.length === 1 ? 'proyecto' : 'proyectos'}</span></h3>
@@ -1567,14 +1566,14 @@
               <button class="ctrl" data-dir="1" aria-label="Siguientes de ${esc(cat.titulo)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
             </div>
           </div>
-          <div class="pf-viewport"><ul class="pf-track" aria-labelledby="cat-${cat.id}">${list.map(cardHTML).join('')}</ul></div>
+          <div class="pf-viewport"><ul class="pf-track" aria-labelledby="cat-${cat.id}">${list.map((p, i) => cardHTML(p, i, top)).join('')}</ul></div>
           <div class="pf-progress" aria-hidden="true"><span></span></div>
         </div>`;
     }
 
     function renderPortfolio() {
-      $('#portfolio').innerHTML = carruselHTML({ id: 'top', titulo: 'Los más escuchados' }, TOP).replace(/ id="pf-[^"]*"/g, '') +
-        CATEGORIAS.map(c => carruselHTML(c, PORTFOLIO.filter(p => p.categoria === c.id))).join('');
+      $('#portfolio').innerHTML = carruselHTML({ id: 'top', titulo: 'Más trabajos destacados' }, PORTFOLIO.filter(p => p.nombres).concat(TOP), true) +
+        CATEGORIAS.map(c => carruselHTML(c, PORTFOLIO.filter(p => p.categoria === c.id && !p.nombres))).join('');
     }
 
     function renderLive() {
@@ -1602,7 +1601,6 @@
     }
 
     function renderStudio() {
-      $('#studioHighlights').innerHTML = ESTUDIO_DESTACADOS.map(h => `<li><span class="hl-title">${esc(h.titulo)}</span><span class="hl-sub">${esc(h.detalle)}</span></li>`).join('');
       if (FOTOS_ESTUDIO.principal) $('#studioLead').innerHTML = shotHTML(FOTOS_ESTUDIO.principal, 'shot-lead');
       const gal = $('#studioGallery');
       gal.innerHTML = (FOTOS_ESTUDIO.galeria || []).map((f, i) => shotHTML(f, 'reveal').replace('class="shot reveal"', `class="shot reveal" style="--d:${(i % 3) * 0.07}s"`)).join('');
