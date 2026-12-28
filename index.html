@@ -1188,7 +1188,7 @@
     /* ── Temas, del más nuevo al más viejo: agregá los nuevos ARRIBA ── */
     { categoria: 'produccion', videoId: '_KvlzJkMLsc', vistas: 291000, titulo: "LAMENTABLEMENTE", artista: "FLOR VIGNA", servicio: 'Producción completa', artistas: ["flor-vigna"] },
     { categoria: 'mix', videoId: 'Us1Eeg-Lg6I', vistas: 341, titulo: "NOTARÉ", artista: "GORLE", servicio: 'Mix y master', artistas: [] },
-    { categoria: 'produccion', videoId: '1LIckAN3h3k', vistas: 61, titulo: "ANGEL CON ANTECEDENTES", artista: "", servicio: 'Producción completa', artistas: [] },
+    { categoria: 'produccion', videoId: '1LIckAN3h3k', vistas: 61, titulo: "ANGEL CON ANTECEDENTES", artista: "JAZ LIPZA", servicio: 'Producción completa', artistas: [] },
     { categoria: 'mix', videoId: 'ZkzpqD-gHHU', vistas: 7000, titulo: "HIGHER", artista: "MARTHINA", servicio: 'Mix y master', artistas: [] },
     { categoria: 'mix', videoId: 'bKfdeSZFbNM', vistas: 22000, titulo: 'ASAP CLUB SESSION #3',
       artista: 'SOUI UNO - RAMMA - BHAVI - TIAGO PZK - LIT KILLAH - ASAN',
@@ -1985,7 +1985,8 @@
 
     /* Muro de portadas en la portada: sale solo de PORTFOLIO, sin repetir */
     safe('muro', () => {
-      const ids = PORTFOLIO.slice().sort((a, b) => (b.vistas || 0) - (a.vistas || 0)).slice(0, 27).map(p => p.videoId);
+      /* Jarabe queda afuera: su portada es tan oscura que parece un recuadro vacío */
+      const ids = PORTFOLIO.filter(p => p.videoId !== 'mLzZ6MR_JFQ').sort((a, b) => (b.vistas || 0) - (a.vistas || 0)).slice(0, 27).map(p => p.videoId);
       const cols = [[], [], []];
       ids.forEach((id, i) => cols[i % 3].push(`<img src="img/v/${id}.webp" alt="" decoding="async">`));
       $('#muro').innerHTML = cols.map(c => `<div class="muro-col">${c.join('')}${c.join('')}</div>`).join('');
